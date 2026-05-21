@@ -1,0 +1,71 @@
+server:
+  port: 8081
+  shutdown: graceful
+  compression:
+    enabled: true
+
+spring:
+  application:
+    name: pps-schools
+
+  # ==================== DATABASE ====================
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1234567890}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: ${SPRING_JPA_DDL_AUTO:validate}   # Use 'validate' or 'none' in production
+    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # ==================== JWT ====================
+  jwt:
+    secret: ${JWT_SECRET:1.Oscar@=CEO2.*MandoJamestone@=ProjectManager*??.><Lamec@*AccountManger*?2000$*?1980@*2002}
+    expiration: ${JWT_EXPIRATION:86400000}   # 24 hours
+
+  # ==================== PROFILES ====================
+  profiles:
+    active: dev
+
+# ==================== LOGGING ====================
+logging:
+  level:
+    com.pps.schools: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: ERROR
+
+kind: Application
+
+---
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+  jpa:
+    show-sql: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+
+kind: Application
+
+---
+# Production Profile
+spring:
+  config:
+    activate:
+      on-profile: prod
+  jpa:
+    ddl-auto: validate
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+kind: Application
+  
